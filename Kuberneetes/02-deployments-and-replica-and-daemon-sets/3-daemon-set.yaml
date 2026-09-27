@@ -1,0 +1,17 @@
+kind: DaemonSet
+apiVersion: apps/v1
+metadata: 
+  name: my-daemonset
+spec:
+  selector:
+    matchLabels:
+      app: my-daemonset
+  template:
+    metadata:
+      labels:
+        app: my-daemonset
+    spec:
+      containers:
+      - name: my-daemonset
+        image: nginx:latest
+    

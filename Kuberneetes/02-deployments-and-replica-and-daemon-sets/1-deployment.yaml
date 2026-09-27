@@ -1,0 +1,22 @@
+kind: Deployment
+metadata:
+  name: myapp
+spec:
+  replicas: 3
+  selector: # which pods should get selected to be managed?
+    matchLabels:
+      app: myapp
+  template: # all pods created will have this template -> label of myapp and container is running nginx.
+    metadata:
+      labels:
+        app: myapp
+    spec:
+      containers:
+      - name: myapp
+        image: nginx:latest
+        resources:
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
+        ports:
+        - containerPort: 80
